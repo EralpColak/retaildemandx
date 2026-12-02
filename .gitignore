@@ -21,3 +21,5 @@ mlruns/
 .idea/
 .vscode/
 *.log
+# Eski MLflow yedekleri
+mlruns_backup_*/
