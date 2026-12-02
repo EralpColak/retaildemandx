@@ -4,7 +4,21 @@ Saatlik mağaza×SKU satışları için uçtan uca bir tahmin pipeline’ı:
 **veri → validasyon → özellik mühendisliği → çok-ufuklu eğitim → değerlendirme → model kayıt → servis & batch**  
 MLOps: **DVC** (pipeline & veri/model izleme), **MLflow** (deney takip), **GitHub Actions** (CI), **Docker** (taşınabilir runtime).
 
-![pipeline](artifacts/reports/metrics_per_h.png)
+> **Veri sentetiktir.** `src/data/ingest_synthetic.py` 2024 yılı için saatlik mağaza×SKU satışları üretir (İtalya resmi tatilleri, gün/saat ve yıl içi mevsimsellik dahil). Gerçek bir perakendecinin verisi kullanılmamıştır.
+
+## Sonuçlar
+
+Model: LightGBM, her ufuk için ayrı model (doğrudan çok-ufuklu tahmin, 1–24 saat). Özellikler: 1, 2, 3, 6, 12, 24 saatlik gecikmeler; 3, 6, 12, 24 saatlik kayan ortalamalar; takvim özellikleri. Doğrulama: zamana göre ayrılmış son 7 gün.
+
+| Metrik (1–24 saat ortalaması) | Değer |
+|---|---|
+| RMSE | 1.58 |
+| WAPE | 0.51 |
+| sMAPE | %63.1 |
+
+Hata ufuk boyunca neredeyse sabit (RMSE 1.56–1.59).
+
+**Sınırlar:** Bu sonuçlar henüz basit bir referansla (ör. "geçen haftanın aynı saati" tahmini) karşılaştırılmadı; modelin ne kadar katkı sağladığını göstermek için sıradaki adım bu. Saatlik SKU satışları seyrek olduğundan sMAPE sıfıra yakın değerlerde şişer; WAPE bu veri için daha anlamlı ölçüttür.
 
 ## Hızlı Başlangıç
 ```bash
