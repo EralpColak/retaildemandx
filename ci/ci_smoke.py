@@ -37,7 +37,9 @@ def run():
     build_features.main()
 
     # 4) Train (küçük horizon)
-    train.main(features_path="data/processed/features.parquet", horizons=range(1, 5))
+    # Smoke verisi 7 günlük; varsayılan val_days=7 tüm veriyi doğrulamaya ayırıp
+    # eğitimi boş bırakıyordu. Son 2 günü doğrulamaya ayır.
+    train.main(features_path="data/processed/features.parquet", horizons=range(1, 5), val_days=2)
 
     # 5) Evaluate
     evaluate.main()
